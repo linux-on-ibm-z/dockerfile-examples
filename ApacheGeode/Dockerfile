@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-########## Dockerfile for Apache Geode version 2.0.3 #####################
+########## Dockerfile for Apache Geode version 2.0.4 #####################
 #
 # This Dockerfile builds a basic installation of Apache Geode.
 #
@@ -28,7 +28,7 @@ FROM eclipse-temurin:17-jdk-jammy
 # The author
 LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/community/z/open-source)"
 
-ARG GEODE_VER=2.0.3
+ARG GEODE_VER=2.0.4
 ARG file=apache-geode-$GEODE_VER.tgz
 
 ENV WORKDIR=/root
