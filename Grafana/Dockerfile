@@ -1,7 +1,7 @@
 # Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-############################ Dockerfile for Grafana 13.3.1 ############################################
+############################ Dockerfile for Grafana 13.3.2 ############################################
 #
 # This Dockerfile builds a basic installation of Grafana.
 #
@@ -17,7 +17,7 @@
 # More information in the grafana configuration documentation: http://docs.grafana.org/installation/configuration/
 ################################################################################################################
 
-ARG GRAFANA_VERSION=13.3.1
+ARG GRAFANA_VERSION=13.3.2
 
 ARG BASE_IMAGE=alpine:3.24.4
 ARG GO_IMAGE=golang:1.27.4-alpine
@@ -195,3 +195,4 @@ RUN chmod +x /run.sh
 
 USER "$GF_UID"
 ENTRYPOINT [ "/run.sh" ]
+
