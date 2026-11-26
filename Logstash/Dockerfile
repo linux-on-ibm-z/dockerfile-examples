@@ -20,7 +20,7 @@
 
 FROM redhat/ubi9-minimal:latest
 
-ARG LOGSTASH_VER=9.5.6
+ARG LOGSTASH_VER=9.5.7
 
 LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/community/z/open-source)"
 
