@@ -1,6 +1,6 @@
 # © Copyright IBM Corporation 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
-# this file has been modified with the assistance of AI Tool [claude 4.6]
+# this file has been modified with the assistance of AI Tools
 #
 # Datadog Agent 7.79.2 Dockerfile for s390x (IBM Z) -- no omnibus.
 #
