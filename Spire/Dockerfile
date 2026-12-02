@@ -32,7 +32,7 @@
 #####################################################################
 
 # Build stage
-ARG goversion=1.26.10
+ARG goversion=1.27.3
 FROM --platform=${BUILDPLATFORM} golang:${goversion}-alpine3.23 AS base
 WORKDIR /spire
 RUN apk --no-cache --update add file bash clang lld pkgconfig git wget make
