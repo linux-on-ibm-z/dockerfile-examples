@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-################################ Dockerfile for SonarQube 26.10.0 ##############################
+################################ Dockerfile for SonarQube 26.11.0 ##############################
 #
 # This Dockerfile builds a basic installation of SonarQube
 #
@@ -17,16 +17,16 @@
 # docker run --name <container name> -p <port_number>:9000 -d <image name>
 # Link : http://<sonarQube-ip>:<port_number_9000>
 ######################################################################################
-ARG SONARQUBE_VERSION=26.10.0.133078
+ARG SONARQUBE_VERSION=26.11.0.134175
 
-FROM eclipse-temurin:21.0.13_9-jdk AS builder
+FROM eclipse-temurin:21-jdk-noble AS builder
 LABEL stage=builder
 ARG SONARQUBE_VERSION
 ARG SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-${SONARQUBE_VERSION}.zip
 ENV JAVA_HOME='/opt/java/openjdk' \
     ES_JAVA_HOME='/opt/java/openjdk' \
     PATH="/opt/java/openjdk/bin:$PATH" \
-    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/26.10.0/patch" \
+    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/26.11.0/patch" \
     LANG="en_US.UTF-8"
 
 RUN apt-get update && \
@@ -75,7 +75,7 @@ RUN wget -q $SONARQUBE_ZIP_URL && \
     cp /zstd-1.5.7/lib/libzstd.so /sonarqube-${SONARQUBE_VERSION}/elasticsearch/lib/platform/linux-s390x/
 
 FROM eclipse-temurin:21-jdk-noble AS stage1
-ARG SONARQUBE_VERSION=26.10.0.133078
+ARG SONARQUBE_VERSION=26.11.0.134175
 ENV SONARQUBE_HOME=/opt/sonarqube \
     SQ_DATA_DIR="/opt/sonarqube/data" \
     SQ_EXTENSIONS_DIR="/opt/sonarqube/extensions" \
@@ -107,7 +107,7 @@ ENV LANG='en_US.UTF-8' \
 #
 # SonarQube setup
 #
-ARG SONARQUBE_VERSION=26.10.0.133078
+ARG SONARQUBE_VERSION=26.11.0.134175
 ENV DOCKER_RUNNING="true" \
     JAVA_HOME='/opt/java/openjdk' \
     SONARQUBE_HOME=/opt/sonarqube \
