@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2020, 2026
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-#################### Dockerfile for InfluxDB 3.12.2 ############################s
+#################### Dockerfile for InfluxDB 3.12.3 ############################s
 #
 # Builds InfluxDB
 #
@@ -108,7 +108,7 @@ FROM ubuntu:24.04 AS influxdb-builder
 # The author
 LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/community/z/open-source/)"
 
-ARG INFLUXDB_VERSION=3.12.2
+ARG INFLUXDB_VERSION=3.12.3
 ARG ARROW_RS_VERSION=57.3.1
 ARG PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/${INFLUXDB_VERSION}/patch"
 
@@ -195,7 +195,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
         libssl3 && \
     rm -rf /var/lib/apt/lists*
 
-ENV INFLUXDB_VERSION=3.12.2
+ENV INFLUXDB_VERSION=3.12.3
 # Install from previous build stage
 COPY --from=influxdb-builder /artifacts/influxdb3/influxdb3 /usr/bin/influxdb3
 COPY --from=influxdb-builder /artifacts/influxdb3/python /usr/lib/influxdb3/python
