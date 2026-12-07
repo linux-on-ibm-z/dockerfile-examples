@@ -24,7 +24,7 @@
 ##################################################################################
 
 # Base Image
-FROM s390x/ubuntu:24.04 AS builder
+FROM docker.io/library/ubuntu:24.04 AS builder
 
 ARG SYSDIG_VER=0.41.4
 ARG PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/${SYSDIG_VER}/patch"
@@ -39,9 +39,6 @@ WORKDIR $SOURCE_ROOT
 RUN apt-get update \
         && DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y git g++ g++-11 \
         linux-headers-generic clang llvm cmake libelf-dev pkg-config kmod rpm libssl-dev wget \
-        && mkdir -p /lib/modules/$(uname -r) \
-        && version=$(ls /usr/src/ | grep generic | tail -1) \
-        && ln -s /usr/src/$version /lib/modules/$(uname -r)/build \
         && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11 \
         && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11 \
 # Install bpftool
@@ -77,7 +74,7 @@ RUN apt-get update \
         && mkdir build \
 # Configure Sysdig
         && cd build \
-        && cmake -Wno-dev -DBUILD_DRIVER=OFF -DSYSDIG_VERSION=${SYSDIG_VER} .. \
+        && cmake -Wno-dev -DBUILD_DRIVER=OFF -DCMAKE_INSTALL_PREFIX=/usr -DSYSDIG_VERSION=${SYSDIG_VER} .. \
 # Build and Install Sysdig
         && cd $SOURCE_ROOT/sysdig/build \
         && make -j $(nproc) \
@@ -85,7 +82,7 @@ RUN apt-get update \
         && cmake --build . --target package --config Release
 
 
-FROM s390x/ubuntu:24.04
+FROM docker.io/library/ubuntu:24.04
 
 LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/community/z/usergroups/opensource)"
 
