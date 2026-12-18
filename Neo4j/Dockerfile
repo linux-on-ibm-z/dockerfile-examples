@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2018, 2026.
 # LICENSE: GPL v3 license, Version 3 (http://www.gnu.org/licenses)
 
-########## Dockerfile for Neo4j version 5.26.34 ##################################
+########## Dockerfile for Neo4j version 5.26.35 ##################################
 #
 # This Dockerfile builds a basic installation of Neo4j.
 #
@@ -17,11 +17,12 @@
 #
 ##################################################################################
 
-FROM redhat/ubi10-minimal:latest as builder
-ARG NEO4J_VER=5.26.34
+FROM redhat/ubi10-minimal:latest AS builder
+ARG NEO4J_VER=5.26.35
 
 ENV SOURCE_ROOT=/tmp
 ENV MAVEN_OPTS="-Xmx2048m -Xss8m"
+ENV JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1"
 
 COPY neo4j.patch $SOURCE_ROOT/neo4j.patch
 
@@ -79,11 +80,10 @@ RUN set -eux; \
     gpgconf --kill all; \
     rm -rf "$GNUPGHOME" /tini.asc; \
     microdnf clean all
-ENV PATH="${JAVA_HOME}/bin:${PATH}" \
-    NEO4J_EDITION=community \
+ENV NEO4J_EDITION=community \
     NEO4J_HOME="/var/lib/neo4j" \
     LANG=C.UTF-8
-ARG NEO4J_VER=5.26.34
+ARG NEO4J_VER=5.26.35
 
 COPY --from=builder /tmp/neo4j-community /var/lib/neo4j-community-${NEO4J_VER}
 
