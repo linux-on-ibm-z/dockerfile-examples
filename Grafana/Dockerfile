@@ -1,7 +1,7 @@
 # Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-############################ Dockerfile for Grafana 13.3.2 ############################################
+############################ Dockerfile for Grafana 13.4.0 ############################################
 #
 # This Dockerfile builds a basic installation of Grafana.
 #
@@ -17,7 +17,7 @@
 # More information in the grafana configuration documentation: http://docs.grafana.org/installation/configuration/
 ################################################################################################################
 
-ARG GRAFANA_VERSION=13.3.2
+ARG GRAFANA_VERSION=13.4.0
 
 ARG BASE_IMAGE=alpine:3.24.4
 ARG GO_IMAGE=golang:1.27.4-alpine
@@ -71,8 +71,10 @@ COPY --from=go-src-builder /tmp/grafana/pkg/plugins pkg/plugins
 COPY --from=go-src-builder /tmp/grafana/pkg/infra/features pkg/infra/features
 COPY --from=go-src-builder /tmp/grafana/pkg/infra/log pkg/infra/log
 COPY --from=go-src-builder /tmp/grafana/pkg/infra/metrics pkg/infra/metrics
+COPY --from=go-src-builder /tmp/grafana/pkg/infra/slugify pkg/infra/slugify
 COPY --from=go-src-builder /tmp/grafana/pkg/infra/tracing pkg/infra/tracing
-
+COPY --from=go-src-builder /tmp/grafana/pkg/legacyapi pkg/legacyapi
+COPY --from=go-src-builder /tmp/grafana/pkg/storage/dbproxy pkg/storage/dbproxy
 RUN go mod download
 
 COPY --from=go-src-builder /tmp/grafana/embed.go /tmp/grafana/Makefile /tmp/grafana/package.json ./
@@ -80,7 +82,6 @@ COPY --from=go-src-builder /tmp/grafana/cue.mod cue.mod
 COPY --from=go-src-builder /tmp/grafana/kinds kinds
 COPY --from=go-src-builder /tmp/grafana/local local
 COPY --from=go-src-builder /tmp/grafana/packages/grafana-schema packages/grafana-schema
-COPY --from=go-src-builder /tmp/grafana/packages/grafana-data/src/themes/themeDefinitions packages/grafana-data/src/themes/themeDefinitions
 COPY --from=go-src-builder /tmp/grafana/public/app/plugins public/app/plugins
 COPY --from=go-src-builder /tmp/grafana/public/api-merged.json public/api-merged.json
 COPY --from=go-src-builder /tmp/grafana/pkg pkg
