@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-################################ Dockerfile for SonarQube 26.11.0 ##############################
+################################ Dockerfile for SonarQube 26.12.0 ##############################
 #
 # This Dockerfile builds a basic installation of SonarQube
 #
@@ -17,7 +17,7 @@
 # docker run --name <container name> -p <port_number>:9000 -d <image name>
 # Link : http://<sonarQube-ip>:<port_number_9000>
 ######################################################################################
-ARG SONARQUBE_VERSION=26.11.0.134175
+ARG SONARQUBE_VERSION=26.12.0.136340
 
 FROM eclipse-temurin:21-jdk-noble AS builder
 LABEL stage=builder
@@ -26,7 +26,7 @@ ARG SONARQUBE_ZIP_URL=https://binaries.sonarsource.com/Distribution/sonarqube/so
 ENV JAVA_HOME='/opt/java/openjdk' \
     ES_JAVA_HOME='/opt/java/openjdk' \
     PATH="/opt/java/openjdk/bin:$PATH" \
-    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/26.11.0/patch" \
+    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/26.12.0/patch" \
     LANG="en_US.UTF-8"
 
 RUN apt-get update && \
@@ -42,13 +42,10 @@ RUN ZSTD_VERSION=1.5.7 && \
 
 # build elasticsearch
 SHELL ["/bin/bash", "-c"]
-RUN git clone -b v9.4.7 https://github.com/elastic/elasticsearch.git && \
+RUN git clone -b v9.4.10 https://github.com/elastic/elasticsearch.git && \
     cd elasticsearch && \
     curl -sSL "$PATCH_URL/elasticsearch.patch" | git apply - && \
-    mkdir -p distribution/packages/s390x-rpm/  && \
-    mkdir -p distribution/packages/s390x-deb/  && \
     mkdir -p distribution/archives/linux-s390x-tar/  && \
-    mkdir -p distribution/docker/docker-s390x-export/  && \
     ./gradlew \
         :distribution:archives:linux-s390x-tar:assemble \
         -x :libs:entitlement:compileMain25Java \
@@ -65,7 +62,7 @@ RUN wget -q $SONARQUBE_ZIP_URL && \
     unzip -q sonarqube-${SONARQUBE_VERSION}.zip && \
     cd sonarqube-${SONARQUBE_VERSION} && \
     rm -rfd bin/elasticsearch elasticsearch/* && \
-    tar -xzf /elasticsearch/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-9.4.7-SNAPSHOT-linux-s390x.tar.gz \
+    tar -xzf /elasticsearch/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-9.4.10-SNAPSHOT-linux-s390x.tar.gz \
         -C /sonarqube-${SONARQUBE_VERSION}/elasticsearch --strip-components 1 && \
     curl -sSfL "https://raw.githubusercontent.com/SonarSource/sonarqube/${SONARQUBE_VERSION}/sonar-application/build.gradle" -o /sonar-application.build.gradle && \
     grep -E "^\s+exclude '\*\*/(modules|bin|jdk)/" /sonar-application.build.gradle | sed -E "s/^\s+exclude '\*\*\///; s/'.*//; s/\/\*\*$//" | sort -u > /es_remove_list.txt && \
@@ -75,7 +72,7 @@ RUN wget -q $SONARQUBE_ZIP_URL && \
     cp /zstd-1.5.7/lib/libzstd.so /sonarqube-${SONARQUBE_VERSION}/elasticsearch/lib/platform/linux-s390x/
 
 FROM eclipse-temurin:21-jdk-noble AS stage1
-ARG SONARQUBE_VERSION=26.11.0.134175
+ARG SONARQUBE_VERSION=26.12.0.136340
 ENV SONARQUBE_HOME=/opt/sonarqube \
     SQ_DATA_DIR="/opt/sonarqube/data" \
     SQ_EXTENSIONS_DIR="/opt/sonarqube/extensions" \
@@ -107,7 +104,7 @@ ENV LANG='en_US.UTF-8' \
 #
 # SonarQube setup
 #
-ARG SONARQUBE_VERSION=26.11.0.134175
+ARG SONARQUBE_VERSION=26.12.0.136340
 ENV DOCKER_RUNNING="true" \
     JAVA_HOME='/opt/java/openjdk' \
     SONARQUBE_HOME=/opt/sonarqube \
