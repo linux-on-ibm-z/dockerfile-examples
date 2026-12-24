@@ -1,7 +1,7 @@
 # © Copyright IBM Corporation 2017, 2026.
 # LICENSE: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-############### Dockerfile for CouchDB version 3.5.3 ############
+############### Dockerfile for CouchDB version 3.5.4 ############
 #
 # CouchDB, is open source database software.
 #
@@ -26,7 +26,7 @@ LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/community/z/ope
 ARG ERLANG_VERSION="28.5"
 ARG ELIXIR_VERSION="v1.20.1"
 ARG NODE_VERSION="v24.21.0"
-ARG COUCHDB_VERSION="3.5.3"
+ARG COUCHDB_VERSION="3.5.4"
 
 ENV SOURCE_ROOT=/tmp/source \
     DEBIAN_FRONTEND=noninteractive \
@@ -116,10 +116,6 @@ RUN cd $SOURCE_ROOT \
  && git clone https://github.com/apache/couchdb.git \
  && cd couchdb \
  && git checkout ${COUCHDB_VERSION} \
- && wget -q -O /tmp/couchdb353-test-fixes.patch "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.5.3/patch/couchdb353-test-fixes.patch" \
- && git apply --check --ignore-whitespace /tmp/couchdb353-test-fixes.patch \
- && git apply --ignore-whitespace /tmp/couchdb353-test-fixes.patch \
- && git diff --check \
  && ./configure --spidermonkey-version 128 \
  && make release \
  && mkdir -p /opt \
@@ -169,7 +165,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     tini --version
 
-ENV COUCHDB_VERSION=3.5.3
+ENV COUCHDB_VERSION=3.5.4
 
 # https://github.com/apache/couchdb-pkg/blob/master/debian/README.Debian
 RUN set -eux; \
