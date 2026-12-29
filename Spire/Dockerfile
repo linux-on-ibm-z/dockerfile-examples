@@ -32,8 +32,8 @@
 #####################################################################
 
 # Build stage
-ARG goversion=1.27.4
-FROM --platform=${BUILDPLATFORM} golang:${goversion}-alpine3.23 AS base
+ARG goversion=1.27.5
+FROM --platform=${BUILDPLATFORM} golang:${goversion}-alpine3.24 AS base
 WORKDIR /spire
 RUN apk --no-cache --update add file bash clang lld pkgconfig git wget make
 RUN wget https://raw.githubusercontent.com/spiffe/spire/v1.17.0/go.mod && \
